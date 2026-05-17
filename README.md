@@ -7,6 +7,7 @@ TARS utilizes the **LiveKit Agents** framework, **NVIDIA NIM** for high-performa
 ## ✨ Features
 
 - **🗣️ Voice & Text Modes** – Connect via voice (STT → LLM → TTS) or use the standalone Terminal Text Chat.
+- **🌐 Web UI (Next.js)** – A beautiful web-based interface built with LiveKit Agents UI and Shadcn.
 - **👁️ Vision & Screen Awareness** – Screen capture and webcam access for context‑aware tasks.
 - **💻 Full Computer Control** – File management, terminal commands, browser automation (Playwright), and system utilities.
 - **🛡️ 3-Tier Permission System** – Built-in `PermissionManager` with `SAFE` (auto), `MODERATE` (ask `y/n`), and `BLOCKED` (denied) levels.
@@ -47,15 +48,31 @@ Ensure `.env.local` contains:
 
 TARS can run in two distinct modes depending on your needs.
 
-### 1. Voice Mode (LiveKit Console)
-Full voice interaction using your microphone. *Note: In console mode, `MODERATE` permissions are auto-approved since LiveKit owns the terminal input.*
+### 1. Web UI (Next.js Frontend)
+The recommended way to interact with TARS using a beautiful web interface. You need to run both the backend agent and the frontend server.
+
+**Terminal 1 (Backend):**
+```bash
+uv run src/agent.py start
+```
+
+**Terminal 2 (Frontend):**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*Open your browser to `http://localhost:3000` and click "Wake TARS".*
+
+### 2. Voice Mode (LiveKit Console)
+Full voice interaction directly from your terminal using your microphone. *Note: In console mode, `MODERATE` permissions are auto-approved since LiveKit owns the terminal input.*
 
 ```bash
 uv run src/agent.py console
 ```
 *To exit: Close the terminal tab.*
 
-### 2. Text Chat Mode (Terminal UI)
+### 3. Text Chat Mode (Terminal UI)
 Standalone text interface featuring the animated EVA Eyes and Rich Markdown rendering. Perfect for quiet environments.
 
 ```bash
